@@ -38,9 +38,9 @@ Initial portfolio version. Python migration planned.
 - [Usage guide](docs/usage.md)
 
 ## Screenshots
-![Inputs](docs/screenshots/inputs.png)
-![Output](docs/screenshots/packing_plan.png)
-![Fairness](docs/screenshots/fairness_logic.png)
+![Inputs](docs/screenshorts/inputs.png)
+![Output](docs/screenshorts/packing_plan.png)
+![Fairness](docs/screenshorts/fairness_logic.png)
 
 ## Roadmap
 - Current: Excel/VBA prototype
