@@ -1,0 +1,6 @@
+# *.xlsx
+# *.xlsb
+*.tmp
+# ~$*.xlsm
+__pycache__/
+.DS_Store
