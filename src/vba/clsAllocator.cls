@@ -11,7 +11,7 @@ Attribute VB_Exposed = False
 'KEY METHODS:
 'LoadStoresAndRequests(): Populate all stores with their respective available stock and receiver requests.
 
-'AllocateStock(): Main orchestration method — drives the allocation logic using fairness, thresholds, and batching logic.
+'AllocateStock(): Main orchestration method : drives the allocation logic using fairness, thresholds, and batching logic.
 
 'ApplyFairnessCheck(): Returns the maximum qty this receiver is allowed to receive fairly.
 
@@ -363,7 +363,7 @@ Public Function ApplyFairnessCheck(Request As clsRequest, totalAvailable As Inte
     Dim fairShare As Double
 
     If totalDemand = 0 Then
-        ApplyFairnessCheck = Request.RemainingQty ' No competition — give what they need
+        ApplyFairnessCheck = Request.RemainingQty ' No competition ï¿½ give what they need
         Exit Function
     End If
 

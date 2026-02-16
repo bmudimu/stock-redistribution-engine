@@ -16,44 +16,38 @@ This repository contains a portfolio version of an Excel/VBA-based decision engi
 
 Initial portfolio version. Python migration planned.
 
-## Guide
 
-Orchestrates the logic using all other classes.
+## What it does
+- Identifies donor stores with excess stock
+- Ranks receiver stores by demand signals
+- Allocates stock using fairness constraints
+- Produces a transfer packing plan with rationale
 
-## KEY METHODS:
-- LoadStoresAndRequests(): Populate all stores with their respective available stock and receiver requests.
+## Inputs
+- Stock on hand (SOH)
+- Weekly sales
+- Store grading (A/B/C)
+- Optional overrides
 
-- AllocateStock(): Main orchestration method — drives the allocation logic using fairness, thresholds, and batching logic.
+## Outputs
+- Transfer plan (donor → receiver → qty → reason)
 
-- ApplyFairnessCheck(): Returns the maximum qty this receiver is allowed to receive fairly.
+## How it works
+- [Decision logic](docs/decision_logic.md)
+- [Fairness logic](docs/fairness.md)
+- [Usage guide](docs/usage.md)
 
-- ShouldAllowDepletion(senderQty As Integer, receiverNeed As Integer, hasOtherHighPriorityReceivers As Boolean) As Boolean: Decides if a full depletion (even if < MinTransferQty) is allowed.
- 
-- GetBestSender(toStore As clsStore, allSenders As Collection) As clsStore : Select the best sending store for this receiver based on style coverage, Region/proximity, available stock
+## Screenshots
+![Inputs](docs/screenshots/inputs.png)
+![Output](docs/screenshots/packing_plan.png)
+![Fairness](docs/screenshots/fairness_logic.png)
 
-- GeneratePackingSummary(): Organize allocations by [FromStore ? ToStore] and list all styles + quantities for each shipment group.
+## Roadmap
+- Current: Excel/VBA prototype
+- Next: Python calculation engine behind Excel UI
+- Later: automated data pipeline + scheduled runs
 
-
-## Flow in Practice:
-
-- Load all data into clsStore objects (stock + requests)
-- Instantiate clsAllocator, pass in all stores
-- Call AllocateStock(), which:
-  - Loops through receiver stores
-  - Matches sender stores
-  - Allocates based on logic tree
-  - Creates clsAllocation records
-  - Output allocation summary + packing slips
-
-- LoadStoresAndRequests
-
-- AllocateStock
-    +-- GetBestSender
-    +-- ApplyFairnessCheck
-    +-- ShouldAllowDepletion
-    +-- RecordAllocation
-    +-- AdjustStockLevels
-
-- GeneratePackingSummary
+## License
+MIT
 ---
 *Developed by Brian — Focused on building tools that turn operational data into smarter decisions.*

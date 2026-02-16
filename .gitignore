@@ -1,4 +1,7 @@
 # *.xlsx
+*.bak
+*.old
+Thumbs.db
 *.xlsb
 *.tmp
 temp.*
