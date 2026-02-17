@@ -1,0 +1,7 @@
+# Force Windows line endings for VBA files
+*.bas text eol=crlf
+*.cls text eol=crlf
+*.frm text eol=crlf
+
+# Optional but recommended defaults
+* text=auto

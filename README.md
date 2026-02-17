@@ -16,7 +16,6 @@ This repository contains a portfolio version of an Excel/VBA-based decision engi
 
 Initial portfolio version. Python migration planned.
 
-
 ## What it does
 - Identifies donor stores with excess stock
 - Ranks receiver stores by demand signals
@@ -46,6 +45,20 @@ Initial portfolio version. Python migration planned.
 - Current: Excel/VBA prototype
 - Next: Python calculation engine behind Excel UI
 - Later: automated data pipeline + scheduled runs
+
+## Business Impact
+
+This tool automates stock redistribution decisions that were previously performed manually by planners.
+
+Key benefits:
+
+- Reduces manual planning time from hours to minutes
+- Improves stock availability in high-demand stores
+- Prevents overstock accumulation in slow stores
+- Creates consistent, explainable transfer decisions
+- Improves fairness perception across store network
+
+The goal is not only optimization, but operational adoption by business users especially in environments relying on excel.
 
 ## License
 MIT
